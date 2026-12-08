@@ -11495,3 +11495,69 @@ Stack: Error: Invalid login: 535-5.7.8 Username and Password not accepted. For m
     at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
 [2026-12-07T20:05:04.068Z] [WARN] Skipped updating history as email delivery failed.
 [2026-12-07T20:05:04.068Z] [INFO] Daily workflow finished successfully in 31.05s.
+[2026-12-08T18:56:40.471Z] [INFO] Daily AI X Post Automation workflow started.
+[2026-12-08T18:56:40.473Z] [INFO] Starting parallel data collection from all sources...
+[2026-12-08T18:56:40.473Z] [INFO] Fetching Hacker News top stories...
+[2026-12-08T18:56:40.521Z] [INFO] Fetching Dev.to RSS feeds...
+[2026-12-08T18:56:40.522Z] [INFO] Fetching Dev.to feed for tag: General...
+[2026-12-08T18:56:40.525Z] [INFO] Fetching GitHub trending/popular repositories...
+[2026-12-08T18:56:40.526Z] [INFO] Running GitHub search query: "created:>2026-12-07 stars:>10"...
+[2026-12-08T18:56:40.667Z] [INFO] Fetching details for 50 Hacker News stories...
+[2026-12-08T18:56:40.798Z] [INFO] Fetched and filtered 12 new articles from Dev.to tag: General.
+[2026-12-08T18:56:40.798Z] [INFO] Fetching Dev.to feed for tag: React...
+[2026-12-08T18:56:40.913Z] [INFO] Fetched and filtered 12 new articles from Dev.to tag: React.
+[2026-12-08T18:56:40.913Z] [INFO] Fetching Dev.to feed for tag: JavaScript...
+[2026-12-08T18:56:41.031Z] [INFO] Fetched and filtered 12 new articles from Dev.to tag: JavaScript.
+[2026-12-08T18:56:41.031Z] [INFO] Fetching Dev.to feed for tag: AI...
+[2026-12-08T18:56:41.067Z] [INFO] Successfully fetched and filtered 35 stories from Hacker News.
+[2026-12-08T18:56:41.108Z] [INFO] Fetched and filtered 12 new articles from Dev.to tag: AI.
+[2026-12-08T18:56:41.108Z] [INFO] Fetching Dev.to feed for tag: TypeScript...
+[2026-12-08T18:56:41.264Z] [INFO] Fetched and filtered 11 new articles from Dev.to tag: TypeScript.
+[2026-12-08T18:56:41.265Z] [INFO] Fetching Dev.to feed for tag: Next.js...
+[2026-12-08T18:56:41.302Z] [INFO] Fetched and filtered 15 repositories from query: "created:>2026-12-07 stars:>10"
+[2026-12-08T18:56:41.302Z] [INFO] Running GitHub search query: "topic:developer-tools pushed:>2026-12-07 stars:>50"...
+[2026-12-08T18:56:41.423Z] [INFO] Fetched and filtered 10 new articles from Dev.to tag: Next.js.
+[2026-12-08T18:56:41.423Z] [INFO] Fetching Dev.to feed for tag: Flutter...
+[2026-12-08T18:56:41.555Z] [INFO] Fetched and filtered 12 new articles from Dev.to tag: Flutter.
+[2026-12-08T18:56:41.555Z] [INFO] Successfully fetched and merged a total of 81 unique Dev.to articles.
+[2026-12-08T18:56:42.144Z] [INFO] Fetched and filtered 15 repositories from query: "topic:developer-tools pushed:>2026-12-07 stars:>50"
+[2026-12-08T18:56:42.144Z] [INFO] Running GitHub search query: "topic:ai pushed:>2026-12-07 stars:>100"...
+[2026-12-08T18:56:42.857Z] [INFO] Fetched and filtered 15 repositories from query: "topic:ai pushed:>2026-12-07 stars:>100"
+[2026-12-08T18:56:42.857Z] [INFO] Total unique GitHub repositories collected: 45
+[2026-12-08T18:56:42.857Z] [INFO] Collected a total of 161 raw topics from all sources.
+[2026-12-08T18:56:42.858Z] [INFO] Merged duplicates: Reduced 161 topics to 159 unique topics.
+[2026-12-08T18:56:42.858Z] [INFO] Filtering candidate topics against 30-day history...
+[2026-12-08T18:56:42.859Z] [INFO] No history found for the last 30 days. Skipping semantic check.
+[2026-12-08T18:56:42.859Z] [INFO] Ranking and selecting top 3 topics from 159 candidate topics...
+[2026-12-08T18:56:45.840Z] [INFO] Successfully selected the top 3 topics via Gemini ranking.
+[2026-12-08T18:56:45.841Z] [INFO] Top 3 topics selected: ["Building a type-safe SDK with the Register pattern","Next.js 16 Server Actions: Two Bugs Your Browser Will Never Show You","rtk-ai/rtk - CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies"]
+[2026-12-08T18:56:45.841Z] [INFO] Generating single X post for topic: "Building a type-safe SDK with the Register pattern..."
+[2026-12-08T18:56:47.238Z] [ERROR] Failed to generate posts for topic: "Building a type-safe SDK with the Register pattern": | Error: ((intermediate value) || "None").trim is not a function
+Stack: TypeError: ((intermediate value) || "None").trim is not a function
+    at generateAndReviewPosts (/home/runner/work/daily-x-post-automation/daily-x-post-automation/src/ai/index.ts:92:61)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async main (/home/runner/work/daily-x-post-automation/daily-x-post-automation/src/index.ts:81:23)
+[2026-12-08T18:56:47.238Z] [INFO] Generating single X post for topic: "Next.js 16 Server Actions: Two Bugs Your Browser W..."
+[2026-12-08T18:56:47.481Z] [WARN] Gemini JSON Generation (gemini-2.5-flash) failed on attempt 1/3. Retrying in 1000ms... Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [503 Service Unavailable] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-08T18:56:52.871Z] [INFO] Running quality review loop for generated post...
+[2026-12-08T18:56:57.157Z] [INFO] Quality review result: Passed = true. Feedback: The post is concise, avoids AI clichés and hashtags, sounds authentic to an indie developer-founder, and directly hits the core security insight under the character limit.
+[2026-12-08T18:56:57.157Z] [INFO] Generating single X post for topic: "rtk-ai/rtk - CLI proxy that reduces LLM token cons..."
+[2026-12-08T18:56:58.804Z] [INFO] Running quality review loop for generated post...
+[2026-12-08T18:57:08.300Z] [INFO] Quality review result: Passed = true. Feedback: The post meets all criteria. It is under 280 characters, uses a strong contrarian hook, avoids all AI filler and hashtags in the body, and reads like an authentic dev observation.
+[2026-12-08T18:57:08.301Z] [INFO] Preparing to send Today's X Posts email...
+[2026-12-08T18:57:08.887Z] [ERROR] Failed to send email: | Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials a92af1059eb24-1b5fe6b4e7bsm283085c88.15 - gsmtp
+Stack: Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials a92af1059eb24-1b5fe6b4e7bsm283085c88.15 - gsmtp
+    at SMTPConnection._formatError (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:809:19)
+    at SMTPConnection._actionAUTHComplete (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:1588:34)
+    at SMTPConnection.<anonymous> (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:556:26)
+    at SMTPConnection._processResponse (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:993:20)
+    at SMTPConnection._onData (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:774:14)
+    at TLSSocket.SMTPConnection._onSocketData (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:195:44)
+    at TLSSocket.emit (node:events:524:28)
+    at TLSSocket.emit (node:domain:489:12)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+[2026-12-08T18:57:08.887Z] [WARN] Skipped updating history as email delivery failed.
+[2026-12-08T18:57:08.887Z] [INFO] Daily workflow finished successfully in 27.83s.
