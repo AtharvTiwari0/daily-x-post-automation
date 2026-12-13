@@ -11809,3 +11809,70 @@ Stack: Error: Invalid login: 535-5.7.8 Username and Password not accepted. For m
     at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
 [2026-12-12T22:36:50.623Z] [WARN] Skipped updating history as email delivery failed.
 [2026-12-12T22:36:50.623Z] [INFO] Daily workflow finished successfully in 8.69s.
+[2026-12-13T22:05:32.989Z] [INFO] Daily AI X Post Automation workflow started.
+[2026-12-13T22:05:32.990Z] [INFO] Starting parallel data collection from all sources...
+[2026-12-13T22:05:32.991Z] [INFO] Fetching Hacker News top stories...
+[2026-12-13T22:05:33.036Z] [INFO] Fetching Dev.to RSS feeds...
+[2026-12-13T22:05:33.036Z] [INFO] Fetching Dev.to feed for tag: General...
+[2026-12-13T22:05:33.040Z] [INFO] Fetching GitHub trending/popular repositories...
+[2026-12-13T22:05:33.040Z] [INFO] Running GitHub search query: "created:>2026-12-12 stars:>10"...
+[2026-12-13T22:05:33.153Z] [INFO] Fetched and filtered 12 new articles from Dev.to tag: General.
+[2026-12-13T22:05:33.153Z] [INFO] Fetching Dev.to feed for tag: React...
+[2026-12-13T22:05:33.195Z] [INFO] Fetched and filtered 12 new articles from Dev.to tag: React.
+[2026-12-13T22:05:33.195Z] [INFO] Fetching Dev.to feed for tag: JavaScript...
+[2026-12-13T22:05:33.205Z] [INFO] Fetching details for 50 Hacker News stories...
+[2026-12-13T22:05:33.249Z] [INFO] Fetched and filtered 9 new articles from Dev.to tag: JavaScript.
+[2026-12-13T22:05:33.249Z] [INFO] Fetching Dev.to feed for tag: AI...
+[2026-12-13T22:05:33.272Z] [INFO] Fetched and filtered 9 new articles from Dev.to tag: AI.
+[2026-12-13T22:05:33.272Z] [INFO] Fetching Dev.to feed for tag: TypeScript...
+[2026-12-13T22:05:33.331Z] [INFO] Fetched and filtered 8 new articles from Dev.to tag: TypeScript.
+[2026-12-13T22:05:33.331Z] [INFO] Fetching Dev.to feed for tag: Next.js...
+[2026-12-13T22:05:33.396Z] [INFO] Fetched and filtered 11 new articles from Dev.to tag: Next.js.
+[2026-12-13T22:05:33.396Z] [INFO] Fetching Dev.to feed for tag: Flutter...
+[2026-12-13T22:05:33.419Z] [INFO] Fetched and filtered 11 new articles from Dev.to tag: Flutter.
+[2026-12-13T22:05:33.419Z] [INFO] Successfully fetched and merged a total of 72 unique Dev.to articles.
+[2026-12-13T22:05:33.516Z] [INFO] Successfully fetched and filtered 31 stories from Hacker News.
+[2026-12-13T22:05:33.672Z] [INFO] Fetched and filtered 15 repositories from query: "created:>2026-12-12 stars:>10"
+[2026-12-13T22:05:33.672Z] [INFO] Running GitHub search query: "topic:developer-tools pushed:>2026-12-12 stars:>50"...
+[2026-12-13T22:05:34.176Z] [INFO] Fetched and filtered 15 repositories from query: "topic:developer-tools pushed:>2026-12-12 stars:>50"
+[2026-12-13T22:05:34.176Z] [INFO] Running GitHub search query: "topic:ai pushed:>2026-12-12 stars:>100"...
+[2026-12-13T22:05:34.716Z] [INFO] Fetched and filtered 15 repositories from query: "topic:ai pushed:>2026-12-12 stars:>100"
+[2026-12-13T22:05:34.716Z] [INFO] Total unique GitHub repositories collected: 45
+[2026-12-13T22:05:34.716Z] [INFO] Collected a total of 148 raw topics from all sources.
+[2026-12-13T22:05:34.717Z] [INFO] Merged duplicates: Reduced 148 topics to 146 unique topics.
+[2026-12-13T22:05:34.717Z] [INFO] Filtering candidate topics against 30-day history...
+[2026-12-13T22:05:34.718Z] [INFO] No history found for the last 30 days. Skipping semantic check.
+[2026-12-13T22:05:34.718Z] [INFO] Ranking and selecting top 3 topics from 146 candidate topics...
+[2026-12-13T22:05:38.238Z] [INFO] Successfully selected the top 3 topics via Gemini ranking.
+[2026-12-13T22:05:38.238Z] [INFO] Top 3 topics selected: ["DietrichGebert/ponytail - Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.","rtk-ai/rtk - CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies","Designing a Git GUI where the AI assistant can't act without approval"]
+[2026-12-13T22:05:38.238Z] [INFO] Generating single X post for topic: "DietrichGebert/ponytail - Makes your AI agent thin..."
+[2026-12-13T22:05:41.438Z] [WARN] Gemini JSON Generation (gemini-2.5-flash) failed on attempt 1/3. Retrying in 1000ms... Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [503 Service Unavailable] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-13T22:05:50.046Z] [WARN] Gemini JSON Generation (gemini-2.5-flash) failed on attempt 2/3. Retrying in 2000ms... Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [503 Service Unavailable] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-13T22:05:59.418Z] [INFO] Running quality review loop for generated post...
+[2026-12-13T22:05:59.968Z] [INFO] Quality review result: Passed = true. Feedback: The post meets all criteria. It is concise, under 280 characters, avoids AI filler, excludes hashtags from the body text, has zero emojis, and speaks with an authentic indie hacker tone.
+[2026-12-13T22:05:59.968Z] [INFO] Generating single X post for topic: "rtk-ai/rtk - CLI proxy that reduces LLM token cons..."
+[2026-12-13T22:06:14.458Z] [INFO] Running quality review loop for generated post...
+[2026-12-13T22:06:20.682Z] [INFO] Quality review result: Passed = false. Feedback: The original xPost lacked the punchy, contrarian hook from the strongerHook field and sounded slightly too much like an AI summary. Updated to use the stronger hook and tightened the phrasing to match the persona.
+[2026-12-13T22:06:20.682Z] [INFO] Applying Gemini corrected version for the post and insights.
+[2026-12-13T22:06:20.683Z] [INFO] Generating single X post for topic: "Designing a Git GUI where the AI assistant can't a..."
+[2026-12-13T22:06:21.733Z] [WARN] Gemini JSON Generation (gemini-2.5-flash) failed on attempt 1/3. Retrying in 1000ms... Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [503 Service Unavailable] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-13T22:06:23.409Z] [WARN] Gemini JSON Generation (gemini-2.5-flash) failed on attempt 2/3. Retrying in 2000ms... Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [503 Service Unavailable] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-13T22:06:26.976Z] [INFO] Running quality review loop for generated post...
+[2026-12-13T22:06:33.293Z] [INFO] Quality review result: Passed = true. Feedback: The post is concise, avoids AI clichés, features a strong engineering insight on treating LLMs as untrusted planners, fits under 280 characters, and contains no hashtags in the body text.
+[2026-12-13T22:06:33.294Z] [INFO] Preparing to send Today's X Posts email...
+[2026-12-13T22:06:33.678Z] [ERROR] Failed to send email: | Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials 00721157ae682-8b77b82c5b1sm16554567b3.24 - gsmtp
+Stack: Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials 00721157ae682-8b77b82c5b1sm16554567b3.24 - gsmtp
+    at SMTPConnection._formatError (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:809:19)
+    at SMTPConnection._actionAUTHComplete (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:1588:34)
+    at SMTPConnection.<anonymous> (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:556:26)
+    at SMTPConnection._processResponse (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:993:20)
+    at SMTPConnection._onData (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:774:14)
+    at TLSSocket.SMTPConnection._onSocketData (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:195:44)
+    at TLSSocket.emit (node:events:524:28)
+    at TLSSocket.emit (node:domain:489:12)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+[2026-12-13T22:06:33.679Z] [WARN] Skipped updating history as email delivery failed.
+[2026-12-13T22:06:33.679Z] [INFO] Daily workflow finished successfully in 60.30s.
