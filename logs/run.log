@@ -12483,3 +12483,86 @@ Stack: Error: Invalid login: 535-5.7.8 Username and Password not accepted. For m
     at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
 [2026-12-21T15:59:35.687Z] [WARN] Skipped updating history as email delivery failed.
 [2026-12-21T15:59:35.687Z] [INFO] Daily workflow finished successfully in 85.54s.
+[2026-12-22T14:29:18.562Z] [INFO] Daily AI X Post Automation workflow started.
+[2026-12-22T14:29:18.563Z] [INFO] Starting parallel data collection from all sources...
+[2026-12-22T14:29:18.563Z] [INFO] Fetching Hacker News top stories...
+[2026-12-22T14:29:18.610Z] [INFO] Fetching Dev.to RSS feeds...
+[2026-12-22T14:29:18.610Z] [INFO] Fetching Dev.to feed for tag: General...
+[2026-12-22T14:29:18.613Z] [INFO] Fetching GitHub trending/popular repositories...
+[2026-12-22T14:29:18.614Z] [INFO] Running GitHub search query: "created:>2026-12-21 stars:>10"...
+[2026-12-22T14:29:18.717Z] [INFO] Fetched and filtered 12 new articles from Dev.to tag: General.
+[2026-12-22T14:29:18.718Z] [INFO] Fetching Dev.to feed for tag: React...
+[2026-12-22T14:29:18.774Z] [INFO] Fetching details for 50 Hacker News stories...
+[2026-12-22T14:29:18.858Z] [INFO] Fetched and filtered 12 new articles from Dev.to tag: React.
+[2026-12-22T14:29:18.858Z] [INFO] Fetching Dev.to feed for tag: JavaScript...
+[2026-12-22T14:29:18.944Z] [INFO] Fetched and filtered 11 new articles from Dev.to tag: JavaScript.
+[2026-12-22T14:29:18.944Z] [INFO] Fetching Dev.to feed for tag: AI...
+[2026-12-22T14:29:19.021Z] [INFO] Fetched and filtered 12 new articles from Dev.to tag: AI.
+[2026-12-22T14:29:19.021Z] [INFO] Fetching Dev.to feed for tag: TypeScript...
+[2026-12-22T14:29:19.148Z] [INFO] Fetched and filtered 12 new articles from Dev.to tag: TypeScript.
+[2026-12-22T14:29:19.148Z] [INFO] Fetching Dev.to feed for tag: Next.js...
+[2026-12-22T14:29:19.176Z] [INFO] Successfully fetched and filtered 41 stories from Hacker News.
+[2026-12-22T14:29:19.266Z] [INFO] Fetched and filtered 10 new articles from Dev.to tag: Next.js.
+[2026-12-22T14:29:19.266Z] [INFO] Fetching Dev.to feed for tag: Flutter...
+[2026-12-22T14:29:19.374Z] [INFO] Fetched and filtered 15 repositories from query: "created:>2026-12-21 stars:>10"
+[2026-12-22T14:29:19.374Z] [INFO] Running GitHub search query: "topic:developer-tools pushed:>2026-12-21 stars:>50"...
+[2026-12-22T14:29:19.414Z] [INFO] Fetched and filtered 12 new articles from Dev.to tag: Flutter.
+[2026-12-22T14:29:19.414Z] [INFO] Successfully fetched and merged a total of 81 unique Dev.to articles.
+[2026-12-22T14:29:19.957Z] [INFO] Fetched and filtered 15 repositories from query: "topic:developer-tools pushed:>2026-12-21 stars:>50"
+[2026-12-22T14:29:19.957Z] [INFO] Running GitHub search query: "topic:ai pushed:>2026-12-21 stars:>100"...
+[2026-12-22T14:29:20.614Z] [INFO] Fetched and filtered 15 repositories from query: "topic:ai pushed:>2026-12-21 stars:>100"
+[2026-12-22T14:29:20.614Z] [INFO] Total unique GitHub repositories collected: 45
+[2026-12-22T14:29:20.614Z] [INFO] Collected a total of 167 raw topics from all sources.
+[2026-12-22T14:29:20.615Z] [INFO] Merged duplicates: Reduced 167 topics to 161 unique topics.
+[2026-12-22T14:29:20.615Z] [INFO] Filtering candidate topics against 30-day history...
+[2026-12-22T14:29:20.616Z] [INFO] No history found for the last 30 days. Skipping semantic check.
+[2026-12-22T14:29:20.616Z] [INFO] Ranking and selecting top 3 topics from 161 candidate topics...
+[2026-12-22T14:29:27.885Z] [INFO] Successfully selected the top 3 topics via Gemini ranking.
+[2026-12-22T14:29:27.885Z] [INFO] Top 3 topics selected: ["\"I can't give you that tokenizer\"","A 2025 Next.js bug is being exploited right now. If your login check lives in middleware, read this","Local LLM Bugs Live in the Chat Template, Not the Weights"]
+[2026-12-22T14:29:27.886Z] [INFO] Generating single X post for topic: ""I can't give you that tokenizer"..."
+[2026-12-22T14:29:29.566Z] [WARN] Gemini JSON Generation (gemini-2.5-flash) failed on attempt 1/3. Retrying in 1000ms... Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [503 Service Unavailable] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-22T14:29:44.400Z] [INFO] Running quality review loop for generated post...
+[2026-12-22T14:29:45.180Z] [INFO] Quality review result: Passed = true. Feedback: The post successfully meets all quality criteria. It uses a strong, contrarian hook, avoids AI clichés, contains no hashtags in the body text, stays well under the 280-character limit, and reads like an authentic engineering insight from a developer-founder.
+[2026-12-22T14:29:45.180Z] [INFO] Generating single X post for topic: "A 2025 Next.js bug is being exploited right now. I..."
+[2026-12-22T14:29:53.913Z] [INFO] Running quality review loop for generated post...
+[2026-12-22T14:30:03.027Z] [INFO] Quality review result: Passed = true. Feedback: The post is concise, avoids AI clichés, uses a strong contrarian technical angle, keeps the xPost under 280 characters with no hashtags inside the text, and correctly aligns with iamatharv's developer-founder persona.
+[2026-12-22T14:30:03.027Z] [INFO] Generating single X post for topic: "Local LLM Bugs Live in the Chat Template, Not the ..."
+[2026-12-22T14:30:03.707Z] [WARN] Gemini JSON Generation (gemini-2.5-flash) failed on attempt 1/3. Retrying in 1000ms... Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [503 Service Unavailable] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-22T14:30:05.641Z] [WARN] Gemini JSON Generation (gemini-2.5-flash) failed on attempt 2/3. Retrying in 2000ms... Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [503 Service Unavailable] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-22T14:30:16.949Z] [ERROR] Gemini JSON Generation (gemini-2.5-flash) failed on final attempt 3/3. | Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [503 Service Unavailable] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+Stack: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [503 Service Unavailable] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    at handleResponseNotOk (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/@google/generative-ai/dist/index.js:351:11)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async makeRequest (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/@google/generative-ai/dist/index.js:324:9)
+    at async generateContent (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/@google/generative-ai/dist/index.js:741:22)
+    at async label (/home/runner/work/daily-x-post-automation/daily-x-post-automation/src/ai/gemini.ts:64:20)
+    at async retry (/home/runner/work/daily-x-post-automation/daily-x-post-automation/src/utils/helpers.ts:49:14)
+    at async generateAndReviewPosts (/home/runner/work/daily-x-post-automation/daily-x-post-automation/src/ai/index.ts:69:14)
+    at async main (/home/runner/work/daily-x-post-automation/daily-x-post-automation/src/index.ts:81:23)
+[2026-12-22T14:30:16.949Z] [ERROR] Failed to generate initial post via Gemini. Using fallbacks. | Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [503 Service Unavailable] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+Stack: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: [503 Service Unavailable] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+    at handleResponseNotOk (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/@google/generative-ai/dist/index.js:351:11)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async makeRequest (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/@google/generative-ai/dist/index.js:324:9)
+    at async generateContent (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/@google/generative-ai/dist/index.js:741:22)
+    at async label (/home/runner/work/daily-x-post-automation/daily-x-post-automation/src/ai/gemini.ts:64:20)
+    at async retry (/home/runner/work/daily-x-post-automation/daily-x-post-automation/src/utils/helpers.ts:49:14)
+    at async generateAndReviewPosts (/home/runner/work/daily-x-post-automation/daily-x-post-automation/src/ai/index.ts:69:14)
+    at async main (/home/runner/work/daily-x-post-automation/daily-x-post-automation/src/index.ts:81:23)
+[2026-12-22T14:30:16.950Z] [INFO] Preparing to send Today's X Posts email...
+[2026-12-22T14:30:17.385Z] [ERROR] Failed to send email: | Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-2f58a52d22fsm70022085ad.75 - gsmtp
+Stack: Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-2f58a52d22fsm70022085ad.75 - gsmtp
+    at SMTPConnection._formatError (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:809:19)
+    at SMTPConnection._actionAUTHComplete (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:1588:34)
+    at SMTPConnection.<anonymous> (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:556:26)
+    at SMTPConnection._processResponse (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:993:20)
+    at SMTPConnection._onData (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:774:14)
+    at TLSSocket.SMTPConnection._onSocketData (/home/runner/work/daily-x-post-automation/daily-x-post-automation/node_modules/nodemailer/lib/smtp-connection/index.js:195:44)
+    at TLSSocket.emit (node:events:524:28)
+    at TLSSocket.emit (node:domain:489:12)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+[2026-12-22T14:30:17.385Z] [WARN] Skipped updating history as email delivery failed.
+[2026-12-22T14:30:17.385Z] [INFO] Daily workflow finished successfully in 58.39s.
